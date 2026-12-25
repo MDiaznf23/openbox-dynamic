@@ -1,7 +1,7 @@
 -- pengaturan.lua — hal-hal yang paling mungkin kamu ubah.
 local HOME = os.getenv("HOME")
 return {
-  kota = "Jakarta", lat = -6.17511, lon = 106.86504,      -- cuaca (open-meteo)
+  kota = "Purwakarta", lat = -6.55694, lon = 107.44333,     -- cuaca (open-meteo)
   wallpaper = HOME .. "/Pictures/Wallpapers",
   foto = CONFIG_DIR .. "/assets/profile.jpg",
   sampul = CONFIG_DIR .. "/assets/default-cover.jpg",      -- saat lagu tidak punya gambar
