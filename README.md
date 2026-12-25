@@ -14,8 +14,6 @@
 
 ![Openbox Dynamic](./Screenshot/hero.webp)
 
-<div align="center"><sub>Shown with the Islands bar. The default is Classic, switch in Settings.</sub></div>
-
 > **Now powered by [Yazna](https://github.com/MDiaznf23/yazna).** Eww, Dunst and Rofi are gone. One small C + Lua process draws the bar, menus, notifications, launcher, wallpaper picker, OSD and lock screen.
 >
 > Coming from the Eww version? Pull and run `./install.sh` again. It backs up your current `~/.config` first, then replaces it.
@@ -138,7 +136,7 @@ m3wal wallpaper.jpg --full  # auto-detect (recommended)
 
 Open the **Bar** tab in the settings window.
 
-- Pick a style: Islands, Full, Floating or Classic (the default). The preview at the top shows your real bar.
+- Pick a style: Islands (the default), Full, Floating or Classic. The preview at the top shows your real bar.
 - Drag modules between Left, Center, Right and Hidden, or click one and use the arrows. Each style keeps its own layout, and **Reset** restores it.
 - Put the bar at the bottom or the top, and show workspaces as dots or numbers.
 

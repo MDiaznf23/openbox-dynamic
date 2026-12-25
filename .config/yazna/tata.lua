@@ -19,11 +19,11 @@ M.STYLES = {
 }
 
 -- layouts dan spaces disimpan per gaya: mengubah satu gaya tidak menyentuh yang lain
-local keep = y.persist("bar", { style = "classic", top = false, layouts = {}, spaces = {} })
+local keep = y.persist("bar", { style = "islands", top = false, layouts = {}, spaces = {} })
 
 function M.style()
   for _, s in ipairs(M.STYLES) do if s.id == keep.style then return s end end
-  return M.STYLES[#M.STYLES]
+  return M.STYLES[1]
 end
 function M.top() return keep.top == true end
 function M.spaces() return keep.spaces[M.style().id] or M.style().spaces end
