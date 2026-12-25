@@ -12,29 +12,33 @@
 
 ---
 
-### Demo Video
+![Openbox Dynamic](./Screenshot/hero.webp)
 
-https://github.com/user-attachments/assets/0523e493-e094-4353-ba6e-6bf922d4ef20
+> **Now powered by [Yazna](https://github.com/MDiaznf23/yazna).** Eww, Dunst and Rofi are gone. One small C + Lua process draws the bar, menus, notifications, launcher, wallpaper picker, OSD and lock screen.
+>
+> Coming from the Eww version? Pull and run `./install.sh` again. It backs up your current `~/.config` first, then replaces it.
 
 ---
 
 ## Screenshots
 
-**Clean Desktop**
+**Full desktops**
 
-![Clean Desktop](./Screenshot/clean.png)
+![Full desktops](./Screenshot/desktops.webp)
 
-**Busy Desktop**
+**One layout, different wallpapers**
 
-![Busy Desktop](./Screenshot/busy.png)
+Click an image to see it at full size.
 
-**Minimalist Desktop**
+| | |
+| :---: | :---: |
+| [![Dusk](./Screenshot/dusk.webp)](./Screenshot/dusk.webp) | [![Fog](./Screenshot/fog.webp)](./Screenshot/fog.webp) |
+| [![Village](./Screenshot/village.webp)](./Screenshot/village.webp) | [![Stars](./Screenshot/stars.webp)](./Screenshot/stars.webp) |
+| [![Ember](./Screenshot/ember.webp)](./Screenshot/ember.webp) | [![Cloud](./Screenshot/cloud.webp)](./Screenshot/cloud.webp) |
 
-![Minimalist Desktop](./Screenshot/minimal.png)
+**Panels**
 
-**Daily Desktop**
-
-![Daily Desktop](./Screenshot/aurora.png)
+![Panels](./Screenshot/panels.webp)
 
 ---
 
@@ -42,7 +46,7 @@ https://github.com/user-attachments/assets/0523e493-e094-4353-ba6e-6bf922d4ef20
 
 - **Auto Material 3 Theming** - Colors extracted from wallpapers via m3wal
 - **Lightweight** - Minimal resources, fast performance
-- **Complete Setup** - Openbox, Eww, Alacritty, Fish, Rofi
+- **Complete Setup** - Openbox, Yazna, Alacritty, Fish
 - **One-Click Install** - Automated with backup
 
 ---
@@ -52,13 +56,11 @@ https://github.com/user-attachments/assets/0523e493-e094-4353-ba6e-6bf922d4ef20
 | Component     | App          |
 | :------------ | :----------- |
 | WM            | Openbox      |
-| Bar           | Eww          |
+| Desktop shell | [Yazna](https://aur.archlinux.org/packages/yazna) (bar, menus, launcher, notifications, lock screen) |
 | Theming       | m3wal        |
 | Compositor    | fastcompmgr  |
 | Terminal      | Alacritty    |
 | Shell         | Fish         |
-| Launcher      | Rofi         |
-| Notifications | Dunst        |
 
 ---
 
@@ -76,7 +78,7 @@ chmod +x install.sh
 - Install all packages (repos + AUR)
 - Backup existing configs to `~/dotfiles_backup_YYYYMMDD_HHMMSS`
 - Install yay if needed
-- Install m3wal via AUR
+- Install Yazna and m3wal via AUR
 - Install Tela Icon Themes as default 
 - Copy all dotfiles
 - Set Fish as default shell
@@ -179,10 +181,8 @@ scripts = reload-apps.sh
 ```
 ~/.config/
 ├── openbox/      # Window manager & autostart
-├── eww/          # Bar & widgets
+├── yazna/        # Bar, panels, launcher, notifications, lock screen
 ├── alacritty/    # Terminal
-├── rofi/         # Launcher
-├── dunst/        # Notifications
 ├── m3-colors/    # Theming
     ├── templates/     # Color templates
     ├── hooks/         # Scripts
@@ -248,8 +248,8 @@ m3.deploy_configs()
 ## Links
 
 - [GitHub Issues](https://github.com/MDiaznf23/openbox-dynamic/issues)
+- [Yazna](https://github.com/MDiaznf23/yazna)
 - [m3wal](https://github.com/MDiaznf23/m3wal)
 - [Arch Wiki - Openbox](https://wiki.archlinux.org/title/Openbox)
 
 ---
-

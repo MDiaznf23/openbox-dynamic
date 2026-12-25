@@ -39,13 +39,14 @@ mkdir -p "$BACKUP_DIR"
 # Install system packages
 echo "Installing system packages..."
 sudo pacman -S --needed --noconfirm \
-    openbox alacritty dunst rofi feh scrot xclip xdotool dex \
-    brightnessctl playerctl lm_sensors xsettingsd \
+    openbox alacritty feh scrot xclip xdotool dex \
+    brightnessctl playerctl lm_sensors xsettingsd libnotify gpick curl \
     python python-pip python-pipx fish redshift inotify-tools \
-    jq bc rsync fastfetch pamixer python-xlib \
-    networkmanager network-manager-applet blueman bluez bluez-utils \
+    jq bc rsync fastfetch pamixer \
+    librsvg libpulse \
+    networkmanager blueman bluez bluez-utils \
     pipewire pipewire-pulse xorg-xprop ffmpeg \
-    xcompmgr qt5ct pcmanfm imagemagick neovim wmctrl socat
+    xcompmgr qt5ct pcmanfm imagemagick neovim
 
 # Install fonts
 echo "Installing fonts..."
@@ -57,7 +58,7 @@ sudo pacman -S --needed --noconfirm \
 # Install AUR packages
 echo "Installing AUR packages..."
 $AUR_HELPER -S --needed --noconfirm \
-    eww-git \
+    yazna \
     mpdris2 \
     ttf-jetbrains-mono-nerd \
     ttf-iosevka-nerd \
@@ -156,9 +157,9 @@ echo "================================"
 echo "Backup saved at: $BACKUP_DIR"
 echo ""
 echo "Installed components:"
-echo "openbox, rofi, dunst, fastcompmgr"
+echo "openbox, yazna, fastcompmgr"
 echo "alacritty, feh, xsettingsd"
-echo "eww, m3wal, mpdris2"
+echo "m3wal, mpdris2"
 echo "blueman, networkmanager"
 echo "Nerd Fonts & icon fonts"
 echo "FlatColor GTK theme"

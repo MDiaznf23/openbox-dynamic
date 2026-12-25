@@ -337,7 +337,7 @@
     <!-- Rofi App Launcher -->
     <keybind key="super-d">
       <action name="Execute">
-        <command>~/.config/rofi/launchers/type-6/launcher.sh</command>
+        <command>yazna msg launcher</command>
       </action>
     </keybind>
     <keybind key="W-S-s">
@@ -347,7 +347,7 @@
     </keybind>
     <keybind key="W-S-b">
       <action name="Execute">
-        <command>~/.config/rofi/wpg-select.sh</command>
+        <command>yazna msg wallpaper</command>
       </action>
     </keybind>
   </keyboard>
