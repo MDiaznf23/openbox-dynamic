@@ -68,11 +68,8 @@ function U.switch(on, fn)
       x = function() return on() and 21 or 3 end } }
 end
 
--- popup di pojok kanan bawah, tepat di atas bar
-function U.corner(p)
-  p.anchor, p.margin = "bottom-right", p.margin or { 0, 10, 52, 0 }
-  return y.popup(p)
-end
+-- popup di samping bar, di sisi yang sama dengan modulnya (lihat tata.lua)
+function U.corner(id, p) return require("tata").popup(id, p) end
 
 function U.notify(title, body) y.exec("notify-send " .. U.q(title) .. " " .. U.q(body or "")) end
 

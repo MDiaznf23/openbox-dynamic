@@ -83,7 +83,7 @@ local function calendar()
     end } }
 end
 
-return U.corner { on_close = function() v.shift = 0 end, build = function()
+return U.corner("clock", { on_close = function() v.shift = 0 end, build = function()
   fetch()
   return y.column { width = 350, gap = 8, weather(), calendar() }
-end }
+end })

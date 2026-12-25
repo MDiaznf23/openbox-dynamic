@@ -144,7 +144,7 @@ local function content()
   return y.scroll(r)
 end
 
-menu = y.popup { anchor = "bottom-left", margin = { 0, 0, 52, 10 }, on_key = key,
+menu = U.corner("menu", { on_key = key,
   build = function()
     gather()
     open_page("Favorites")
@@ -168,6 +168,6 @@ menu = y.popup { anchor = "bottom-left", margin = { 0, 0, 52, 10 }, on_key = key
           y.image { src = S.foto, width = 34, height = 34, fit = "cover", radius = 17 } },
         y.column { children = function() return { content() } end },
         y.row { height = 44, radius = 22, padding = { 0, 16 }, gap = 10, bg = y.alpha(T.on_surface, 0.09), U.icon("search", 18, T.on_surface_variant), search } } }
-  end }
+  end })
 y.on("menu", function() menu:toggle() end)
 return menu

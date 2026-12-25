@@ -2,8 +2,8 @@
 --
 --   pengaturan.lua  kota, folder wallpaper, foto, ...     <- mulai dari sini
 --   tema.lua        warna dari m3wal                       jaringan.lua  WiFi & Bluetooth
---   ui.lua          potongan tampilan bersama              bar.lua       bar bawah
---   taskbar.lua     daftar window ala Windows
+--   ui.lua          potongan tampilan bersama              bar.lua       bar
+--   taskbar.lua     daftar window                          tata.lua      gaya dan susunan bar
 --   panel/*.lua     tiap popup                             lock.lua      layar kunci
 --
 -- Simpan file mana pun: Yazna memuat ulang sendiri.

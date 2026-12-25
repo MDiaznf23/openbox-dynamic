@@ -14,6 +14,8 @@
 
 ![Openbox Dynamic](./Screenshot/hero.webp)
 
+<div align="center"><sub>Shown with the Islands bar. The default is Classic, switch in Settings.</sub></div>
+
 > **Now powered by [Yazna](https://github.com/MDiaznf23/yazna).** Eww, Dunst and Rofi are gone. One small C + Lua process draws the bar, menus, notifications, launcher, wallpaper picker, OSD and lock screen.
 >
 > Coming from the Eww version? Pull and run `./install.sh` again. It backs up your current `~/.config` first, then replaces it.
@@ -25,6 +27,12 @@
 **Full desktops**
 
 ![Full desktops](./Screenshot/desktops.webp)
+
+**Bar styles**
+
+Islands, Full, Floating or Classic, at the bottom or the top. See [Bar](#bar).
+
+![Bar styles](./Screenshot/bar.webp)
 
 **One layout, different wallpapers**
 
@@ -52,6 +60,7 @@ The same wallpaper with [m3wal](https://github.com/MDiaznf23/m3wal) on the left 
 
 - **Auto Material 3 Theming** - Colors extracted from wallpapers via m3wal
 - **Pixel Colors** - Or use only colors that really exist in the image, via warnaza
+- **Your Bar** - Four styles, movable modules, bottom or top, with a live preview
 - **Lightweight** - Minimal resources, fast performance
 - **Complete Setup** - Openbox, Yazna, Alacritty, Fish
 - **One-Click Install** - Automated with backup
@@ -124,6 +133,16 @@ m3wal wallpaper.jpg --full  # auto-detect (recommended)
 **Variants:** `CONTENT` (default), `VIBRANT`, `EXPRESSIVE`, `NEUTRAL`, `TONALSPOT`, `FIDELITY`, `MONOCHROME`
 
 **Modes:** `auto` (default), `light`, `dark`
+
+### Bar
+
+Open the **Bar** tab in the settings window.
+
+- Pick a style: Islands, Full, Floating or Classic (the default). The preview at the top shows your real bar.
+- Drag modules between Left, Center, Right and Hidden, or click one and use the arrows. Each style keeps its own layout, and **Reset** restores it.
+- Put the bar at the bottom or the top, and show workspaces as dots or numbers.
+
+Hidden modules only leave the bar. Their shortcuts still work.
 
 ---
 

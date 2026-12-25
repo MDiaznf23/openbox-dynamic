@@ -1,6 +1,6 @@
 -- notifikasi.lua — pengganti dunst: popup di pojok kanan atas + pusat notifikasi.   yazna msg dnd
 local y = yazna
-local T, U = require "tema", require "ui"
+local T, U, B = require "tema", require "ui", require "tata"
 local nt = y.notifications
 local panel = y.state { open = false }       -- popup di layar minggir selama pusat notifikasi terbuka
 nt.timeout = { [0] = 4, [1] = 8, [2] = 0 }
@@ -34,7 +34,7 @@ local function popup(n)
         return r
       end } } }
 end
-y.overlay { anchor = "top-right", margin = { 15, 15, 0, 0 }, when = function() return #nt.popups > 0 and not panel.open end, build = function()
+y.overlay { anchor = "top-right", margin = { 15 + (B.top() and B.style().height or 0), 15, 0, 0 }, when = function() return #nt.popups > 0 and not panel.open end, build = function()
   return y.column { gap = 8, each = { key = "id", build = popup, items = function()
     local r = {}
     for i = 1, math.min(5, #nt.popups) do r[i] = nt.popups[i] end
@@ -144,7 +144,7 @@ local function card(g)
   return y.column(r)
 end
 
-center = U.corner { margin = { 0, 10, 52, 0 }, on_close = function() panel.open = false end, build = function()
+center = U.corner("notifications", { on_close = function() panel.open = false end, build = function()
   panel.open = true
   st.open, st.now = {}, os.time()
   y.every(30, function() st.now = os.time() end)
@@ -165,5 +165,5 @@ center = U.corner { margin = { 0, 10, 52, 0 }, on_close = function() panel.open 
       end
       return r
     end } }
-end }
+end })
 return center

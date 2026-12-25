@@ -64,13 +64,13 @@ local function player(pos)
       side_button("next", m.next) } }
 end
 
-local panel = U.corner { margin = { 0, 10, 52, 0 }, build = function()
+local panel = U.corner("media", { build = function()
   local pos = y.state { at = 0 }
   local function sync() m.position(function(s) pos.at = s end) end
   y.effect(function() local _ = m.title, m.player, m.playing; sync() end)
   y.every(1, function() if m.playing then sync() end end)
   return U.card { width = WIDTH, padding = 14,
     children = function() return { m.player and player(pos) or empty() } end }
-end }
+end })
 y.on("media", function() panel:toggle() end)
 return panel

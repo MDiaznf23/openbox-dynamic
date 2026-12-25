@@ -38,7 +38,7 @@ local function net_row(n)
           autofocus = true, on_submit = function(p) if p ~= "" then N.wifi_join(n, p) end end } }
     end } }
 end
-wifi = U.corner { on_close = function() w.ask, w.error = false, false end, build = function()
+wifi = U.corner("status", { on_close = function() w.ask, w.error = false, false end, build = function()
   N.wifi_rescan()
   return U.card { width = WIDTH, padding = 12, gap = 12,
     U.header("Wi-Fi", function() return not w.powered and "Off" or w.ssid or "Not connected" end, back(function() return wifi end),
@@ -49,7 +49,7 @@ wifi = U.corner { on_close = function() w.ask, w.error = false, false end, build
       if #r == 0 then r[1] = empty(w.powered and "wifi-0" or "wifi-off", w.powered and "No networks found" or "Wi-Fi is off") end
       return r
     end } }
-end }
+end })
 
 ---------------------------------------------------------------- Bluetooth
 local function bt_icon(i)
@@ -59,7 +59,7 @@ end
 local function connected_name()
   for _, d in ipairs(b.list) do if d.connected then return d.name end end
 end
-bluetooth = U.corner { on_close = function() N.bt_scan(false) end, build = function()
+bluetooth = U.corner("status", { on_close = function() N.bt_scan(false) end, build = function()
   N.bt_scan(true)
   return U.card { width = WIDTH, padding = 12, gap = 12,
     U.header("Bluetooth", function() return not b.present and "No adapter" or not b.powered and "Off" or connected_name() or "Not connected" end,
@@ -79,7 +79,7 @@ bluetooth = U.corner { on_close = function() N.bt_scan(false) end, build = funct
       if #r == 0 then r[1] = empty(b.powered and "bluetooth" or "bluetooth-off", not b.present and "No adapter" or b.powered and "Searching…" or "Bluetooth is off") end
       return r
     end } }
-end }
+end })
 
 ---------------------------------------------------------------- Audio
 local dev = y.state { sink = {}, source = {} }
@@ -97,7 +97,7 @@ local function output_name()
   for _, d in ipairs(dev.sink) do if d.active then return d.label end end
   return "Output"
 end
-audio = U.corner { build = function()
+audio = U.corner("status", { build = function()
   devices "sink"; devices "source"
   local function section(title, kind, icon)
     return y.column { gap = 6, y.text { text = title, size = 11, weight = "bold", fg = T.on_surface_variant, padding = { 0, 4 } },
@@ -113,7 +113,7 @@ audio = U.corner { build = function()
   end
   return U.card { width = WIDTH, padding = 12, gap = 12, U.header("Audio", output_name, back(function() return audio end)),
     section("Output", "sink", "speaker"), section("Input", "source", "mic") }
-end }
+end })
 
 ---------------------------------------------------------------- control center
 local night = y.persist("night", { on = false }, { disk = false })
@@ -148,7 +148,7 @@ local function slider(icon, value, change, press)
     y.text { size = 11, width = 34, justify = "end", fg = T.on_surface_variant, text = function() return math.floor((value() or 0) * 100 + 0.5) .. "%" end } }
 end
 
-kontrol = U.corner { build = function()
+kontrol = U.corner("status", { build = function()
   devices "sink"
   local function go(p) return function() kontrol:close(); p:open() end end
   local grid = { columns = 2, gap = 8,
@@ -174,6 +174,6 @@ kontrol = U.corner { build = function()
         function() return y.backlight.level end, function(v) y.backlight:set(v) end),
       slider(function() return y.audio.muted and "volume-off" or "volume-high" end, function() return y.audio.volume end, function(v) y.audio:set(v) end,
         function() y.audio:toggle_mute() end) } }
-end }
+end })
 y.on("control", function() kontrol:toggle() end)
 return kontrol
