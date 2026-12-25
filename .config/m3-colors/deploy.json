@@ -29,8 +29,8 @@
       "destination": "~/.local/share/color-schemes/Material3.colors"
     },
     {
-      "source": "colors.scss",
-      "destination": "~/.config/eww/colors.scss"
+      "source": "colors.json",
+      "destination": "~/.cache/yazna/colors.json"
     }
   ]
 }

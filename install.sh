@@ -43,7 +43,7 @@ sudo pacman -S --needed --noconfirm \
     brightnessctl playerctl lm_sensors xsettingsd libnotify gpick curl \
     python python-pip python-pipx fish redshift inotify-tools \
     jq bc rsync fastfetch pamixer \
-    librsvg libpulse \
+    librsvg libpulse dconf gsettings-desktop-schemas \
     networkmanager blueman bluez bluez-utils \
     pipewire pipewire-pulse xorg-xprop ffmpeg \
     xcompmgr qt5ct pcmanfm imagemagick neovim
@@ -65,6 +65,7 @@ $AUR_HELPER -S --needed --noconfirm \
     ttf-twemoji \
     ueberzugpp \
     m3wal \
+    warnaza \
     fastcompmgr
 
 # Install custom fonts
@@ -159,7 +160,7 @@ echo ""
 echo "Installed components:"
 echo "openbox, yazna, fastcompmgr"
 echo "alacritty, feh, xsettingsd"
-echo "m3wal, mpdris2"
+echo "m3wal, warnaza, mpdris2"
 echo "blueman, networkmanager"
 echo "Nerd Fonts & icon fonts"
 echo "FlatColor GTK theme"

@@ -1,8 +1,12 @@
--- tema.lua — warna Material 3 dari m3wal (~/.cache/m3-colors/colors.json).
+-- tema.lua — warna dari wallpaper, dibuat oleh m3wal atau warnaza (yang terakhir dijalankan).
+-- Keduanya menyalin hasilnya ke ~/.cache/yazna/colors.json lewat deploy.json masing-masing.
+-- T.engine = "m3wal" atau "warnaza", T.wallpaper = gambar yang sedang dipakai.
 -- T.primary, T.surface_container_low, T.on_secondary_fixed, ... ; T.dark = mode gelap?
 -- T.pick(gelap, terang) memilih warna sesuai mode, seperti pasangan *-dark.scss / *-light.scss dulu.
 local y = yazna
-local FILE = os.getenv("HOME") .. "/.cache/m3-colors/colors.json"
+local HOME = os.getenv("HOME")
+local FILE = HOME .. "/.cache/yazna/colors.json"
+if not y.read(FILE) then FILE = HOME .. "/.cache/m3-colors/colors.json" end      -- belum pernah disalin
 
 -- dipakai sampai m3wal pertama kali dijalankan
 local T = {
@@ -19,10 +23,59 @@ local T = {
 }
 local mode = "dark"
 
+-- warnaza memberi 32 warna asli gambar (dark0-10, mid0-10, light0-9), bukan peran seperti Material 3.
+-- Di sini tiap peran memilih salah satunya. Merah untuk peringatan tetap merah, apa pun gambarnya.
+local function warnaza(c, dark)
+  -- warna paling berwarna di antara nama-nama ini
+  local function vivid(...)
+    local best, top
+    for _, n in ipairs { ... } do
+      local h = c[n]
+      local a, b, d = tonumber(h:sub(2, 3), 16), tonumber(h:sub(4, 5), 16), tonumber(h:sub(6, 7), 16)
+      local v = math.max(a, b, d) - math.min(a, b, d)
+      if not top or v > top then best, top = h, v end
+    end
+    return best
+  end
+  if dark then
+    return {
+      primary = vivid("mid10", "light0", "light1", "light2"), on_primary = vivid("dark3", "dark4", "dark5"),
+      primary_container = vivid("dark8", "dark9", "dark10"), on_primary_container = c.light5,
+      primary_fixed = c.light4, primary_fixed_dim = c.light1, on_primary_fixed = vivid("dark2", "dark3"), on_primary_fixed_variant = c.dark8,
+      secondary = c.mid8, on_secondary = c.dark6, secondary_container = c.dark8, on_secondary_container = c.light4,
+      secondary_fixed = c.light3, secondary_fixed_dim = c.light0, on_secondary_fixed = c.dark2, on_secondary_fixed_variant = c.dark7,
+      tertiary = vivid("mid7", "mid8", "light0", "light2"), on_tertiary = c.dark3, tertiary_container = c.dark9, on_tertiary_container = c.light4,
+      error = "#ffb4ab", on_error = "#690005", error_container = "#93000a", on_error_container = "#ffdad6",
+      surface = c.dark0, on_surface = c.light6, surface_variant = c.dark7, on_surface_variant = c.light1,
+      surface_dim = c.dark0, surface_bright = c.dark8, surface_container_lowest = c.dark0, surface_container_low = c.dark2,
+      surface_container = c.dark3, surface_container_high = c.dark4, surface_container_highest = c.dark6,
+      outline = c.mid6, outline_variant = c.dark8, inverse_primary = c.mid1,
+    }
+  end
+  return {
+    primary = vivid("dark9", "dark10", "mid0", "mid1"), on_primary = c.light9,
+    primary_container = c.light2, on_primary_container = c.dark3,
+    primary_fixed = vivid("light4", "light5"), primary_fixed_dim = c.light1, on_primary_fixed = c.dark2, on_primary_fixed_variant = c.dark8,
+    secondary = c.mid2, on_secondary = c.light9, secondary_container = c.light3, on_secondary_container = c.dark3,
+    secondary_fixed = c.light5, secondary_fixed_dim = c.light4, on_secondary_fixed = c.dark1, on_secondary_fixed_variant = c.dark7,
+    tertiary = vivid("mid1", "mid2", "mid3"), on_tertiary = c.light9, tertiary_container = c.light1, on_tertiary_container = c.dark2,
+    error = "#ba1a1a", on_error = "#ffffff", error_container = "#ffdad6", on_error_container = "#410002",
+    surface = c.light8, on_surface = c.dark2, surface_variant = c.light4, on_surface_variant = c.dark8,
+    surface_dim = c.light5, surface_bright = c.light9, surface_container_lowest = c.light9, surface_container_low = c.light8,
+    surface_container = c.light7, surface_container_high = c.light6, surface_container_highest = c.light5,
+    outline = c.mid3, outline_variant = c.light2, inverse_primary = c.light1,
+  }
+end
+
+T.engine = "m3wal"
 local raw = y.read(FILE)
 local data = raw and y.json.decode(raw)
 if data and data.colors then
-  mode = data.mode or mode
+  mode, T.wallpaper = data.mode or mode, data.wallpaper
+  if data.colors.dark0 then
+    T.engine = "warnaza"
+    for k, v in pairs(warnaza(data.colors, mode ~= "light")) do T[k] = v end
+  end
   for k, v in pairs(data.colors) do
     -- m3onPrimaryFixed -> on_primary_fixed
     local n = k:match("^m3(.+)")
@@ -36,7 +89,7 @@ T.dark = mode ~= "light"
 function T.pick(d, l) if T.dark then return d end return l end
 T.font = "JetBrainsMono Nerd Font,JetBrains Mono Nerd Font,monospace"
 
--- m3wal selesai -> muat ulang, hanya bila isinya benar-benar berubah
+-- m3wal atau warnaza selesai -> muat ulang, hanya bila isinya benar-benar berubah
 function T.follow()
   y.watch(FILE, function()
     local now = y.read(FILE)

@@ -1,0 +1,9 @@
+[color]
+background = default
+foreground = '{{mid9}}'
+gradient = 1
+gradient_count = 4
+gradient_color_1 = '{{dark8}}'
+gradient_color_2 = '{{mid4}}'
+gradient_color_3 = '{{mid7}}'
+gradient_color_4 = '{{mid9}}'

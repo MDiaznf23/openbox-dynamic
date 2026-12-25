@@ -1,0 +1,28 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  
+  "style": {
+    "background": "{{dark0}}",
+    "color": "{{light5}}"
+  },
+  
+  "modules": {
+    "clock": {
+      "style": {
+        "color": "{{mid9}}"
+      }
+    },
+    
+    "battery": {
+      "states": {
+        "warning": 30,
+        "critical": 15
+      },
+      "format-critical": {
+        "color": "#ffb4ab"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Warna i3 dari wallpaper. Dibuat otomatis, jangan diedit.
+# class                 border                 background                  text                       indicator       child_border
+client.focused          {{m3primary}} {{m3primaryContainer}} {{m3onPrimaryContainer}} {{m3tertiary}} {{m3primary}}
+client.focused_inactive {{m3outlineVariant}} {{m3surfaceContainerHigh}} {{m3onSurface}} {{m3outline}} {{m3outlineVariant}}
+client.unfocused        {{m3surfaceContainer}} {{m3surfaceContainerLow}} {{m3onSurfaceVariant}} {{m3surfaceContainer}} {{m3surfaceContainer}}
+client.urgent           {{m3error}} {{m3errorContainer}} {{m3onErrorContainer}} {{m3error}} {{m3error}}
+client.placeholder      {{m3surface}} {{m3surface}} {{m3onSurface}} {{m3surface}} {{m3surface}}
+client.background       {{m3surface}}

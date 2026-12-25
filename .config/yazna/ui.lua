@@ -23,6 +23,7 @@ end
 local BASE = T.surface_container_lowest
 local SHEET = T.dark and { T.on_primary, y.mix(T.on_primary_fixed, BASE, 0.6), BASE, T.on_primary_fixed }
   or { T.primary_fixed, T.surface, T.surface, T.secondary_fixed }
+U.SHEET = SHEET
 function U.sheet(radius) return U.gradient(140, SHEET, radius or 18, T.outline_variant) end
 
 -- warna kartu di atas latar itu: tembus pandang, jadi ronanya tetap terasa

@@ -805,5 +805,13 @@
 
   # end of the example
 -->
+    <!-- Jendela pengaturan Yazna: tetap di tengah, juga saat warna berganti -->
+    <application class="yazna-settings">
+      <focus>yes</focus>
+      <position force="yes">
+        <x>center</x>
+        <y>center</y>
+      </position>
+    </application>
   </applications>
 </openbox_config>

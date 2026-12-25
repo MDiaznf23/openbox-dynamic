@@ -1,24 +1,31 @@
 #!/bin/bash
+# Dijalankan m3wal dan warnaza setelah semua file warna jadi. Isinya sama untuk keduanya.
 
-# Kill proses lama dengan benar
-pkill -x xsettingsd
+MODE=$(jq -r '.mode' "$HOME/.cache/yazna/colors.json" 2>/dev/null)
 
-# Tunggu proses benar-benar mati
-sleep 0.8
+if [ "$MODE" = "light" ]; then
+    SCHEME_PREF="prefer-light"; ICONS="Tela";      OTHER="prefer-dark"
+else
+    SCHEME_PREF="prefer-dark";  ICONS="Tela-dark"; OTHER="default"
+fi
 
-# Generate rofi image
-magick ~/.config/m3-colors/current_wallpaper -resize 800x -quality 100 ~/.config/m3-colors/current-rofi.jpg &
+# gsettings: menentukan gelap/terang di aplikasi seperti gedit
+gsettings set org.gnome.desktop.interface icon-theme "$ICONS"
+gsettings set org.gnome.desktop.interface color-scheme "$OTHER"
+gsettings set org.gnome.desktop.interface gtk-theme "Adwaita"
+gsettings set org.gnome.desktop.interface color-scheme "$SCHEME_PREF"
+gsettings set org.gnome.desktop.interface gtk-theme "FlatColor"
 
-# Generate dunstrc
-bash ~/.config/dunst/generate-dunstrc.sh &
-
-# Tunggu sebentar biar file warna ke-generate dulu
-sleep 0.3
-
-# Start xsettingsd (hanya jika belum running)
-pgrep -x xsettingsd > /dev/null || xsettingsd &
-
-eww reload 
-
+# xsettingsd: di X11, nama tema dibaca dari sini, bukan dari gsettings.
+# Pindah ke Adwaita sebentar lalu kembali, supaya aplikasi yang sedang terbuka memuat warna baru.
+CONF="$HOME/.config/xsettingsd/xsettingsd.conf"
+if pgrep -x xsettingsd >/dev/null; then
+    sed -i 's/^Net\/ThemeName .*/Net\/ThemeName "Adwaita"/' "$CONF"
+    pkill -HUP -x xsettingsd
+    sleep 0.3
+    sed -i 's/^Net\/ThemeName .*/Net\/ThemeName "FlatColor"/' "$CONF"
+    pkill -HUP -x xsettingsd
+else
+    setsid xsettingsd >/dev/null 2>&1 </dev/null &
+fi
 exit 0
-

@@ -21,4 +21,5 @@ require "panel.launcher"
 require "panel.wallpaper"
 require "panel.osd"
 require "panel.daya"
+require "panel.settings"
 if S.kunci_otomatis > 0 then y.on_idle(S.kunci_otomatis * 60, function() y.lock_now() end) end

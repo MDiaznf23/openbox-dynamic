@@ -1,0 +1,8 @@
+# Warna i3 dari wallpaper. Dibuat otomatis, jangan diedit.
+# class                 border                 background                  text                       indicator       child_border
+client.focused          {{mid9}} {{dark9}} {{light3}} {{mid5}} {{mid9}}
+client.focused_inactive {{dark8}} {{dark5}} {{light5}} {{mid4}} {{dark8}}
+client.unfocused        {{dark3}} {{dark2}} {{light0}} {{dark3}} {{dark3}}
+client.urgent           #ffb4ab #93000a #ffdad6 #ffb4ab #ffb4ab
+client.placeholder      {{dark0}} {{dark0}} {{light5}} {{dark0}} {{dark0}}
+client.background       {{dark0}}

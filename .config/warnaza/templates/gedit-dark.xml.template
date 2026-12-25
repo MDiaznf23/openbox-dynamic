@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skema warna gedit dari wallpaper. Dibuat otomatis, jangan diedit. -->
+<style-scheme id="wallpaper" name="Wallpaper" kind="dark">
+  <description>Colors from the current wallpaper</description>
+
+  <style name="text"                 foreground="{{light5}}" background="{{dark0}}"/>
+  <style name="selection"            foreground="{{light3}}" background="{{dark9}}"/>
+  <style name="cursor"               foreground="{{mid9}}"/>
+  <style name="current-line"         background="{{dark2}}"/>
+  <style name="current-line-number"  foreground="{{mid9}}" background="{{dark2}}" bold="true"/>
+  <style name="line-numbers"         foreground="{{mid4}}" background="{{dark0}}"/>
+  <style name="right-margin"         foreground="{{light5}}" background="{{dark8}}"/>
+  <style name="bracket-match"        foreground="{{mid9}}" bold="true" underline="low"/>
+  <style name="bracket-mismatch"     foreground="#ffb4ab" bold="true"/>
+  <style name="search-match"         foreground="{{light4}}" background="{{mid1}}"/>
+
+  <style name="def:comment"          foreground="{{mid4}}" italic="true"/>
+  <style name="def:constant"         foreground="{{mid5}}"/>
+  <style name="def:string"           foreground="{{mid5}}"/>
+  <style name="def:number"           foreground="{{mid7}}"/>
+  <style name="def:special-char"     foreground="{{mid7}}"/>
+  <style name="def:keyword"          foreground="{{mid9}}" bold="true"/>
+  <style name="def:statement"        foreground="{{mid9}}" bold="true"/>
+  <style name="def:type"             foreground="{{mid7}}" bold="true"/>
+  <style name="def:function"         foreground="{{mid7}}"/>
+  <style name="def:builtin"          foreground="{{mid7}}"/>
+  <style name="def:identifier"       foreground="{{light5}}"/>
+  <style name="def:preprocessor"     foreground="{{light0}}"/>
+  <style name="def:heading"          foreground="{{mid9}}" bold="true"/>
+  <style name="def:link-text"        foreground="{{mid9}}" underline="low"/>
+  <style name="def:error"            foreground="#ffb4ab" underline="error"/>
+</style-scheme>

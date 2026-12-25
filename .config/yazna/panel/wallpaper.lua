@@ -1,4 +1,4 @@
--- wallpaper.lua — pilih wallpaper, lalu m3wal mengganti semua warna (Super+Shift+b).   yazna msg wallpaper
+-- wallpaper.lua — pilih wallpaper, lalu semua warna ikut berganti (Super+Shift+b).   yazna msg wallpaper
 local y = yazna
 local T, U, S = require "tema", require "ui", require "pengaturan"
 local COLS, W, H = 4, 200, 130
@@ -29,7 +29,7 @@ end
 local function apply(i)
   local n = s.list[i]
   pop:close()
-  if n then y.exec("m3wal " .. U.q(S.wallpaper .. "/" .. n)) end
+  if n then y.exec(T.engine .. " " .. U.q(S.wallpaper .. "/" .. n)) end
 end
 
 pop = y.popup { anchor = "center",

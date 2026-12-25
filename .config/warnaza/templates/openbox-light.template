@@ -1,0 +1,45 @@
+# Decorator
+window.active.title.bg: gradient horizontal flat
+window.active.title.bg.color: {{light5}}
+window.active.title.bg.colorTo: {{light4}}
+window.inactive.title.bg.color: {{light8}}
+window.*.label.text.color: {{dark2}}
+window.*.button.*.image.color: {{dark2}}
+window.active.button.close.unpressed.image.color: #ba1a1a
+window.inactive.button.close.unpressed.image.color: {{mid1}}
+# Borders
+window.handle.width: 0
+window.client.padding.width: 0
+border.width: 1
+window.active.border.color: {{mid4}}
+window.inactive.border.color: {{light1}}
+# Title
+padding.width: 10
+padding.height: 8
+window.*.title.bg: Solid Flat
+window.*.*.bg: Parentrelative
+window.label.text.justify: left
+# Menu
+menu.border.width: 6
+menu.separator.width: 2
+menu.separator.padding.width: 10
+menu.separator.padding.height: 2
+menu.overlap.x: -8
+menu.*.bg: flat solid
+menu.*.bg.color: {{light9}}
+menu.*.color: {{light9}}
+menu.title.text.color: {{dark2}}
+menu.items.text.color: {{dark9}}
+menu.items.active.disabled.text.color: {{mid4}}
+menu.items.active.text.color: {{dark3}}
+menu.title.text.justify: center
+menu.items.active.bg.color: {{light3}}
+# OSD
+osd.border.width: 1
+osd.border.color: {{mid4}}
+osd.bg: flat solid
+osd.bg.color: {{light9}}
+osd.label.bg: flat solid
+osd.label.bg.color: {{light9}}
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #ba1a1a

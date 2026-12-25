@@ -1,0 +1,25 @@
+# Warna fish dari wallpaper. Dibuat otomatis, jangan diedit.
+set -g fish_color_normal {{m3onSurface}}
+set -g fish_color_command {{m3primary}}
+set -g fish_color_keyword {{m3tertiary}}
+set -g fish_color_param {{m3onSurface}}
+set -g fish_color_option {{m3secondary}}
+set -g fish_color_quote {{m3tertiary}}
+set -g fish_color_redirection {{m3secondary}}
+set -g fish_color_end {{m3primary}}
+set -g fish_color_error {{m3error}}
+set -g fish_color_comment {{m3outline}}
+set -g fish_color_operator {{m3secondary}}
+set -g fish_color_escape {{m3tertiary}}
+set -g fish_color_autosuggestion {{m3outline}}
+set -g fish_color_cwd {{m3primary}}
+set -g fish_color_user {{m3secondary}}
+set -g fish_color_host {{m3onSurfaceVariant}}
+set -g fish_color_valid_path --underline
+set -g fish_color_selection {{m3onSecondaryContainer}} --background={{m3secondaryContainer}}
+set -g fish_color_search_match --background={{m3surfaceContainerHighest}}
+set -g fish_pager_color_completion {{m3onSurface}}
+set -g fish_pager_color_description {{m3outline}}
+set -g fish_pager_color_prefix {{m3primary}} --bold
+set -g fish_pager_color_progress {{m3onPrimaryContainer}} --background={{m3primaryContainer}}
+set -g fish_pager_color_selected_background --background={{m3surfaceContainerHighest}}

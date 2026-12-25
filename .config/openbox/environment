@@ -11,3 +11,5 @@
 
 export XDG_MENU_PREFIX=arch-
 export QT_QPA_PLATFORMTHEME=qt5ct
+# Aplikasi GTK4 membaca gelap/terang langsung dari gsettings, tanpa portal GNOME
+export ADW_DISABLE_PORTAL=1

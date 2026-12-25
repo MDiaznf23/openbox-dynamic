@@ -1,0 +1,46 @@
+# Decorator
+window.active.title.bg: gradient horizontal flat
+window.active.title.bg.color: {{dark4}}
+window.active.title.bg.colorTo: {{dark1}}
+window.inactive.title.bg.color: {{dark2}}
+window.*.label.text.color: {{light5}}
+window.*.button.*.image.color: {{light5}}
+# Borders
+window.handle.width: 0
+window.client.padding.width: 0
+border.width: 1
+window.active.border.color: {{mid4}}
+window.inactive.border.color: {{dark8}}
+# Title
+padding.width: 10
+padding.height: 8
+window.*.title.bg: Solid Flat
+window.*.*.bg: Parentrelative
+window.label.text.justify: left
+# Menu
+menu.border.width: 6
+menu.separator.width: 2
+menu.separator.padding.width: 10
+menu.separator.padding.height: 2
+menu.overlap.x: -8
+menu.*.bg: flat solid
+menu.*.bg.color: {{dark3}}
+menu.*.color: {{dark3}}
+menu.title.text.color: {{light5}}
+menu.items.text.color: {{light0}}
+menu.items.active.disabled.text.color: {{mid4}}
+menu.items.active.text.color: {{light2}}
+menu.title.text.justify: center
+menu.items.active.bg.color: {{dark7}}
+# OSD
+osd.border.width: 1
+osd.border.color: {{mid4}}
+osd.bg: flat solid
+osd.bg.color: {{dark3}}
+osd.label.bg: flat solid
+osd.label.bg.color: {{dark3}}
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #ffb4ab
+# Colour Trick
+window.active.button.close.unpressed.image.color: #ffb4ab
+window.inactive.button.close.unpressed.image.color: #93000a

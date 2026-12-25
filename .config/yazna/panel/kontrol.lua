@@ -166,6 +166,7 @@ kontrol = U.corner { build = function()
         local n = y.sys.battery
         return n and ("Battery %d%%%s"):format(n, y.sys.charging and ", charging" or "") or os.getenv("USER") or ""
       end, false,
+      U.round("cat-settings", function() kontrol:close(); require("panel.settings"):open() end, "Settings"),
       U.round("lock", function() kontrol:close(); y.lock_now() end, "Lock"), U.round("power", function() require("panel.daya"):open() end, "Power")),
     y.grid(grid),
     y.column { gap = 8, padding = { 2, 0, 0, 0 },

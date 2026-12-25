@@ -1,0 +1,11 @@
+# Warna tmux dari wallpaper. Dibuat otomatis, jangan diedit.
+set -g status-style "bg={{m3surfaceContainer}},fg={{m3onSurfaceVariant}}"
+set -g window-status-style "fg={{m3onSurfaceVariant}}"
+set -g window-status-current-style "bg={{m3primaryContainer}},fg={{m3onPrimaryContainer}},bold"
+set -g window-status-activity-style "fg={{m3tertiary}}"
+set -g pane-border-style "fg={{m3outlineVariant}}"
+set -g pane-active-border-style "fg={{m3primary}}"
+set -g message-style "bg={{m3secondaryContainer}},fg={{m3onSecondaryContainer}}"
+set -g message-command-style "bg={{m3surfaceContainerHigh}},fg={{m3onSurface}}"
+set -g mode-style "bg={{m3primaryContainer}},fg={{m3onPrimaryContainer}}"
+set -g clock-mode-colour "{{m3primary}}"

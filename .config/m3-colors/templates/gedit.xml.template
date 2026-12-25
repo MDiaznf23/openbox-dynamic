@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skema warna gedit dari wallpaper. Dibuat otomatis, jangan diedit. -->
+<style-scheme id="wallpaper" name="Wallpaper" kind="{{mode}}">
+  <description>Colors from the current wallpaper</description>
+
+  <style name="text"                 foreground="{{m3onSurface}}" background="{{m3surface}}"/>
+  <style name="selection"            foreground="{{m3onPrimaryContainer}}" background="{{m3primaryContainer}}"/>
+  <style name="cursor"               foreground="{{m3primary}}"/>
+  <style name="current-line"         background="{{m3surfaceContainerLow}}"/>
+  <style name="current-line-number"  foreground="{{m3primary}}" background="{{m3surfaceContainerLow}}" bold="true"/>
+  <style name="line-numbers"         foreground="{{m3outline}}" background="{{m3surface}}"/>
+  <style name="right-margin"         foreground="{{m3onSurface}}" background="{{m3outlineVariant}}"/>
+  <style name="bracket-match"        foreground="{{m3primary}}" bold="true" underline="low"/>
+  <style name="bracket-mismatch"     foreground="{{m3error}}" bold="true"/>
+  <style name="search-match"         foreground="{{m3onTertiaryContainer}}" background="{{m3tertiaryContainer}}"/>
+
+  <style name="def:comment"          foreground="{{m3outline}}" italic="true"/>
+  <style name="def:constant"         foreground="{{m3tertiary}}"/>
+  <style name="def:string"           foreground="{{m3tertiary}}"/>
+  <style name="def:number"           foreground="{{m3secondary}}"/>
+  <style name="def:special-char"     foreground="{{m3secondary}}"/>
+  <style name="def:keyword"          foreground="{{m3primary}}" bold="true"/>
+  <style name="def:statement"        foreground="{{m3primary}}" bold="true"/>
+  <style name="def:type"             foreground="{{m3secondary}}" bold="true"/>
+  <style name="def:function"         foreground="{{m3secondary}}"/>
+  <style name="def:builtin"          foreground="{{m3secondary}}"/>
+  <style name="def:identifier"       foreground="{{m3onSurface}}"/>
+  <style name="def:preprocessor"     foreground="{{m3onSurfaceVariant}}"/>
+  <style name="def:heading"          foreground="{{m3primary}}" bold="true"/>
+  <style name="def:link-text"        foreground="{{m3primary}}" underline="low"/>
+  <style name="def:error"            foreground="{{m3error}}" underline="error"/>
+</style-scheme>

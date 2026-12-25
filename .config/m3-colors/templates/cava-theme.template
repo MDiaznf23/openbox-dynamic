@@ -1,0 +1,9 @@
+[color]
+background = default
+foreground = '{{m3primary}}'
+gradient = 1
+gradient_count = 4
+gradient_color_1 = '{{m3onPrimaryFixedVariant}}'
+gradient_color_2 = '{{m3outline}}'
+gradient_color_3 = '{{m3secondary}}'
+gradient_color_4 = '{{m3primary}}'

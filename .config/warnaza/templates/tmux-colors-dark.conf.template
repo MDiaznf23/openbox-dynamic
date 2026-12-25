@@ -1,0 +1,11 @@
+# Warna tmux dari wallpaper. Dibuat otomatis, jangan diedit.
+set -g status-style "bg={{dark3}},fg={{light0}}"
+set -g window-status-style "fg={{light0}}"
+set -g window-status-current-style "bg={{dark9}},fg={{light3}},bold"
+set -g window-status-activity-style "fg={{mid5}}"
+set -g pane-border-style "fg={{dark8}}"
+set -g pane-active-border-style "fg={{mid9}}"
+set -g message-style "bg={{dark7}},fg={{light2}}"
+set -g message-command-style "bg={{dark5}},fg={{light5}}"
+set -g mode-style "bg={{dark9}},fg={{light3}}"
+set -g clock-mode-colour "{{mid9}}"

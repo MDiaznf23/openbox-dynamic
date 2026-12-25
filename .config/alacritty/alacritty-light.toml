@@ -1,4 +1,4 @@
-general.import = ["~/.cache/m3-colors/colors-alacritty.toml"]
+general.import = ["~/.config/alacritty/colors.toml"]
 
 [window]
 padding.x = 10

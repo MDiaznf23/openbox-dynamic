@@ -36,6 +36,12 @@ Click an image to see it at full size.
 | [![Village](./Screenshot/village.webp)](./Screenshot/village.webp) | [![Stars](./Screenshot/stars.webp)](./Screenshot/stars.webp) |
 | [![Ember](./Screenshot/ember.webp)](./Screenshot/ember.webp) | [![Cloud](./Screenshot/cloud.webp)](./Screenshot/cloud.webp) |
 
+**Two color engines**
+
+The same wallpaper with [m3wal](https://github.com/MDiaznf23/m3wal) on the left and [warnaza](https://github.com/MDiaznf23/warnaza) on the right.
+
+![Two color engines](./Screenshot/engines.webp)
+
 **Panels**
 
 ![Panels](./Screenshot/panels.webp)
@@ -45,6 +51,7 @@ Click an image to see it at full size.
 ## Features
 
 - **Auto Material 3 Theming** - Colors extracted from wallpapers via m3wal
+- **Pixel Colors** - Or use only colors that really exist in the image, via warnaza
 - **Lightweight** - Minimal resources, fast performance
 - **Complete Setup** - Openbox, Yazna, Alacritty, Fish
 - **One-Click Install** - Automated with backup
@@ -57,7 +64,7 @@ Click an image to see it at full size.
 | :------------ | :----------- |
 | WM            | Openbox      |
 | Desktop shell | [Yazna](https://aur.archlinux.org/packages/yazna) (bar, menus, launcher, notifications, lock screen) |
-| Theming       | m3wal        |
+| Theming       | [m3wal](https://github.com/MDiaznf23/m3wal), [warnaza](https://github.com/MDiaznf23/warnaza) |
 | Compositor    | fastcompmgr  |
 | Terminal      | Alacritty    |
 | Shell         | Fish         |
@@ -78,7 +85,7 @@ chmod +x install.sh
 - Install all packages (repos + AUR)
 - Backup existing configs to `~/dotfiles_backup_YYYYMMDD_HHMMSS`
 - Install yay if needed
-- Install Yazna and m3wal via AUR
+- Install Yazna, m3wal and warnaza via AUR
 - Install Tela Icon Themes as default 
 - Copy all dotfiles
 - Set Fish as default shell
@@ -96,6 +103,14 @@ chmod +x install.sh
 
 ```bash
 m3wal /path/to/wallpaper.jpg --full
+```
+
+**Settings window:** open the control center and press the settings button, or run `yazna msg settings`. Choose the color engine (m3wal or warnaza), the m3wal variant, light or dark mode, and more. Your choice is kept after login.
+
+warnaza also works from a terminal:
+
+```bash
+warnaza /path/to/wallpaper.jpg
 ```
 
 **With options:**
@@ -151,6 +166,17 @@ Deploy via `~/.config/m3-colors/deploy.json`:
 }
 ```
 
+### Extra Apps
+
+Colors are also written for these apps when they are installed. Fish and gedit work right away, the others need one line:
+
+| App  | Add this |
+| :--- | :------- |
+| btop | `color_theme = "wallpaper"` in `~/.config/btop/btop.conf` |
+| cava | `theme = 'wallpaper'` under `[color]` in `~/.config/cava/config` |
+| tmux | `source-file ~/.config/tmux/colors.conf` in your tmux config |
+| i3   | `include ~/.config/i3/colors.conf` in `~/.config/i3/config` |
+
 ### Hook Scripts
 
 Create in `~/.config/m3-colors/hooks/`:
@@ -183,7 +209,8 @@ scripts = reload-apps.sh
 ├── openbox/      # Window manager & autostart
 ├── yazna/        # Bar, panels, launcher, notifications, lock screen
 ├── alacritty/    # Terminal
-├── m3-colors/    # Theming
+├── warnaza/      # Theming (Pixel engine)
+├── m3-colors/    # Theming (Material engine)
     ├── templates/     # Color templates
     ├── hooks/         # Scripts
     └── deploy.json    # Deployment
@@ -250,6 +277,7 @@ m3.deploy_configs()
 - [GitHub Issues](https://github.com/MDiaznf23/openbox-dynamic/issues)
 - [Yazna](https://github.com/MDiaznf23/yazna)
 - [m3wal](https://github.com/MDiaznf23/m3wal)
+- [warnaza](https://github.com/MDiaznf23/warnaza)
 - [Arch Wiki - Openbox](https://wiki.archlinux.org/title/Openbox)
 
 ---
