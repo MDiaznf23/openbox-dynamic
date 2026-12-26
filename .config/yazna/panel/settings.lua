@@ -82,6 +82,19 @@ local HEAD, CHIP, STEP = 30, 26, 29               -- tinggi judul kolom, tinggi 
 local NAME = {}
 for _, m in ipairs(B.MODULES) do NAME[m[1]] = m[2] end
 
+-- Latar preview: salinan kecil wallpaper, dibuat sekali. Aslinya tidak dibuka di sini, karena PNG 4K butuh 33 MB
+-- dan setengah detik lebih setiap kali tab ini dibuka atau gaya bar diganti.
+local shot, asked = y.state { src = false }, false
+local function backdrop()
+  if not T.wallpaper then return end
+  local dir = HOME .. "/.cache/yazna/preview/"
+  local dst = dir .. T.wallpaper:gsub("/", "_") .. ".jpg"
+  local f = io.open(dst)
+  if f then f:close(); shot.src = dst end
+  y.spawn(("[ %s -nt %s ] || { mkdir -p %s; command -v magick >/dev/null && M=magick || M=convert; nice $M %s'[0]' -resize 1200x -quality 88 %s && mv %s %s; }")
+    :format(U.q(dst), U.q(T.wallpaper), U.q(dir), U.q(T.wallpaper), U.q(dst .. ".tmp.jpg"), U.q(dst .. ".tmp.jpg"), U.q(dst)),
+    function(_, code) if code == 0 then shot.src = dst end end)
+end
 -- bar yang sesungguhnya, dikecilkan. Lapisan di atasnya menahan klik supaya tombolnya tidak ikut terbuka.
 local function preview()
   local mw = y.monitors()[1].width
@@ -90,7 +103,7 @@ local function preview()
   local bar = require("bar").preview(mw)
   bar:set("scale", k)
   return y.stack { width = WIDTH, height = H, radius = 12, clip = true, bg = T.surface_container_high,
-    y.image { src = T.wallpaper, width = WIDTH, height = WIDTH * 9 / 16, fit = "cover", x = 0, y = B.top() and 0 or H - WIDTH * 9 / 16 },
+    y.image { src = function() return shot.src or nil end, visible = function() return shot.src ~= false end, width = WIDTH, height = WIDTH * 9 / 16, fit = "cover", x = 0, y = B.top() and 0 or H - WIDTH * 9 / 16 },
     y.box { x = (WIDTH - mw) / 2, y = B.top() and (h * k - h) / 2 or H - (h * k + h) / 2, width = mw, height = h, bar },
     y.box { place = "fill", on_click = function() end, on_scroll = function() end, on_enter = function() end } }
 end
@@ -187,6 +200,7 @@ local function board()
 end
 
 function page.Bar()
+  if not asked then asked = true; backdrop() end
   WIDTH = s.width
   COL = (WIDTH - 3 * GAP) / 4
   local top, dots = B.top(), B.spaces() == "dots"
