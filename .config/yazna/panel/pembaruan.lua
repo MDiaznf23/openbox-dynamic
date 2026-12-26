@@ -28,14 +28,14 @@ local function button(text, main, fn)
     bg = main and T.primary or U.tile, hover = { bg = main and y.mix(T.primary, T.on_surface, 0.12) or U.tile_hover },
     y.text { text = text, size = 12, weight = "bold", fg = main and T.on_primary or T.on_surface } }
 end
-local function list(title, items, note)
+local function list(width, title, items, note)
   local r = { gap = 8, align = "start", y.text { text = title, size = 13, weight = "bold" } }
-  for _, t in ipairs(items) do r[#r + 1] = y.row { gap = 10, align = "start", y.text { text = "•", size = 12, fg = T.primary }, y.text { text = t, size = 12, width = 520, wrap = true } } end
-  if note then r[#r + 1] = y.text { text = note, size = 11, fg = T.on_surface_variant, width = 540, wrap = true } end
+  for _, t in ipairs(items) do r[#r + 1] = y.row { gap = 10, align = "start", y.text { text = "•", size = 12, fg = T.primary }, y.text { text = t, size = 12, width = width - 20, wrap = true } } end
+  if note then r[#r + 1] = y.text { text = note, size = 11, fg = T.on_surface_variant, width = width, wrap = true } end
   return y.column(r)
 end
 
-function M.page()
+function M.page(width)
   local _ = s.rev
   local now = status()
   local st, busy = now.state, now.state == "checking" or now.state == "updating"
@@ -55,16 +55,16 @@ function M.page()
     y.row { height = 72, radius = 16, padding = { 0, 16 }, gap = 14, bg = U.tile, U.icon(st == "error" and "close" or (st == "current" or st == "done") and "check" or "refresh", 22),
       y.column { grow = 1, gap = 3, y.text { text = title, size = 14, weight = "bold" }, y.text { text = note, size = 11, fg = T.on_surface_variant } }, act } }
   if st == "available" then
-    r[#r + 1] = list("What's new", now.change, n > #now.change and "and " .. n - #now.change .. " more" or nil)
-    if now.need then r[#r + 1] = list("New packages", { (now.need:gsub("%s+$", "")) }, "A terminal opens to install them first and asks for your password.") end
+    r[#r + 1] = list(width, "What's new", now.change, n > #now.change and "and " .. n - #now.change .. " more" or nil)
+    if now.need then r[#r + 1] = list(width, "New packages", { (now.need:gsub("%s+$", "")) }, "A terminal opens to install them first and asks for your password.") end
   elseif st == "done" then
     if now.relogin then r[#r + 1] = y.text { text = "Log out and in again to finish.", size = 12 } end
-    if #now.kept > 0 then r[#r + 1] = list("Kept your version", now.kept, "You and the update both changed these files, and they could not be combined.") end
-    if #now.replaced > 0 then r[#r + 1] = list("Partly replaced", now.replaced, "You and the update changed the same lines, so the new ones are used. Your copy is in ~/.local/state/openbox-dynamic/last") end
+    if #now.kept > 0 then r[#r + 1] = list(width, "Kept your version", now.kept, "You and the update both changed these files, and they could not be combined.") end
+    if #now.replaced > 0 then r[#r + 1] = list(width, "Partly replaced", now.replaced, "You and the update changed the same lines, so the new ones are used. Your copy is in ~/.local/state/openbox-dynamic/last") end
   end
   r[#r + 1] = U.line()
   r[#r + 1] = y.row { gap = 12, y.column { grow = 1, gap = 2, align = "start", y.text { text = "Your settings stay", size = 13, weight = "bold" },
-    y.text { text = "Shortcuts, bar layout, colors and files you edited are kept. A backup is made before every update.", size = 11, fg = T.on_surface_variant, width = 380, wrap = true } },
+    y.text { text = "Shortcuts, bar layout, colors and files you edited are kept. A backup is made before every update.", size = 11, fg = T.on_surface_variant, width = width - 180, wrap = true } },
     now.undo and not busy and button("Undo last update", false, function() run "undo" end) or nil }
   return y.column(r)
 end

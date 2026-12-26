@@ -10,7 +10,7 @@ local TABS = { { "Appearance", "cat-graphics" }, { "Bar", "cat-all" }, { "Shortc
 
 -- tetap diingat saat Yazna memuat ulang, supaya jendela terbuka lagi dengan warna baru
 local keep = y.persist("settings", { open = false, tab = "Appearance", busy = false }, { disk = false })
-local s = y.state { rev = 0, has = { m3wal = true } }
+local s = y.state { rev = 0, has = { m3wal = true }, width = 560 }      -- width: lebar isi, mengikuti jendelanya
 local window
 
 local function read(key)
@@ -77,8 +77,7 @@ function page.Appearance()
   return y.column(r)
 end
 ---------------------------------------------------------------- bar
-local WIDTH, GAP = 560, 8                         -- lebar isi jendela; jarak antar kolom
-local COL = (WIDTH - 3 * GAP) / 4
+local WIDTH, GAP, COL = 560, 8, 134               -- lebar isi, jarak antar kolom, lebar kolom; dihitung ulang di page.Bar
 local HEAD, CHIP, STEP = 30, 26, 29               -- tinggi judul kolom, tinggi modul, jarak antar modul
 local NAME = {}
 for _, m in ipairs(B.MODULES) do NAME[m[1]] = m[2] end
@@ -86,7 +85,8 @@ for _, m in ipairs(B.MODULES) do NAME[m[1]] = m[2] end
 -- bar yang sesungguhnya, dikecilkan. Lapisan di atasnya menahan klik supaya tombolnya tidak ikut terbuka.
 local function preview()
   local mw = y.monitors()[1].width
-  local k, h, H = WIDTH / mw, B.style().height, 64
+  local k, h = WIDTH / mw, B.style().height
+  local H = math.floor(math.min(120, 64 * WIDTH / 560))
   local bar = require("bar").preview(mw)
   bar:set("scale", k)
   return y.stack { width = WIDTH, height = H, radius = 12, clip = true, bg = T.surface_container_high,
@@ -97,11 +97,14 @@ end
 
 -- gambar kecil tiap gaya: hanya bentuknya
 local function sketch(id)
-  local W, bar, dot = COL - 16, T.surface_container_lowest, T.primary
+  local bar, dot = T.surface_container_lowest, T.primary
+  local W, f = 118, (COL - 16) / 118              -- digambar untuk lebar 118, lalu direntangkan; tingginya paling banyak 1,5 kali
+  local g = math.min(1.5, f)
+  local H = math.floor(38 * g)
   local function at(x, w, h, up, radius, color)
-    return y.box { x = x, y = B.top() and up or 38 - h - up, width = w, height = h, radius = radius, bg = color or bar }
+    return y.box { x = x * f, y = B.top() and up * g or H - (h + up) * g, width = w * f, height = h * g, radius = radius * g, bg = color or bar }
   end
-  local r = { width = W, height = 38, radius = 8, clip = true, bg = y.alpha(T.primary, 0.35) }
+  local r = { width = W * f, height = H, radius = 8, clip = true, bg = y.alpha(T.primary, 0.35) }
   if id == "islands" then r[1], r[2], r[3] = at(5, 26, 9, 5, 4.5), at(W / 2 - 10, 20, 9, 5, 4.5), at(W - 39, 34, 9, 5, 4.5)
   elseif id == "full" then r[1] = at(0, W, 10, 0, 0)
   elseif id == "floating" then r[1] = at(5, W - 10, 10, 5, 5)
@@ -184,6 +187,8 @@ local function board()
 end
 
 function page.Bar()
+  WIDTH = s.width
+  COL = (WIDTH - 3 * GAP) / 4
   local top, dots = B.top(), B.spaces() == "dots"
   return y.column { gap = 12, preview(), styles(),
     y.row { gap = 6,
@@ -214,7 +219,7 @@ end
 page.Shortcuts = require "panel.pintasan"
 local update = require "panel.pembaruan"
 update.recolor = function() apply(T.engine) end
-page.Updates = update.page
+page.Updates = function() return update.page(s.width) end
 function page.About()
   local function row(a, b) return y.row { y.text { text = a, grow = 1, size = 12, fg = T.on_surface_variant }, y.text { text = b, size = 12 } } end
   return y.column { gap = 14, label("Openbox Dynamic", "Openbox with colors from your wallpaper"), U.line(),
@@ -227,6 +232,7 @@ window = y.window { title = "Settings", class = "yazna-settings", width = 780, h
   on_key = function(e) if e.key == "Escape" then window:close(); return true end end,
   build = function()
     keep.open = true
+    local measured
     local side = { width = 176, padding = 12, gap = 4, bg = U.tile }
     for i, t in ipairs(TABS) do
       local function on() return keep.tab == t[1] end
@@ -235,7 +241,12 @@ window = y.window { title = "Settings", class = "yazna-settings", width = 780, h
         U.icon(t[2], 18), y.text { text = t[1], size = 12, weight = function() return on() and "bold" or "normal" end } }
     end
     return y.stack { U.gradient(140, U.SHEET, 0), y.row { align = "stretch", y.column(side),
-      y.column { grow = 1, padding = { 18, 22 }, gap = 16,
+      y.column { grow = 1, padding = { 1, 22, 18, 22 }, gap = 16,
+        -- pengukur: isi dibuat ulang selebar jendelanya saat jendela dibesarkan atau dikecilkan
+        y.canvas { height = 1, draw = function(_, w)
+          w = math.floor(w)
+          if w > 0 and w ~= measured then measured = w; y.after(0.03, function() if measured == w then s.width = w end end) end
+        end },
         y.row { height = 24, y.text { text = function() return keep.tab end, size = 17, weight = "bold", grow = 1 },
           y.text { text = "Applying…", size = 11, fg = T.on_surface_variant, visible = function() return keep.busy end } },
         y.scroll { grow = 1, children = function() local _ = s.rev; return { page[keep.tab]() } end } } } }
