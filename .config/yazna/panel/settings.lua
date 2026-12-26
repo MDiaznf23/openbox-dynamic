@@ -9,8 +9,8 @@ local VARIANTS = { "auto", "content", "vibrant", "expressive", "neutral", "tonal
 local TABS = { { "Appearance", "cat-graphics" }, { "Bar", "cat-all" }, { "Shortcuts", "keyboard" }, { "Behavior", "cat-settings" }, { "Updates", "refresh" }, { "About", "computer" } }
 
 -- tetap diingat saat Yazna memuat ulang, supaya jendela terbuka lagi dengan warna baru
-local keep = y.persist("settings", { open = false, tab = "Appearance", busy = false }, { disk = false })
-local s = y.state { rev = 0, has = { m3wal = true }, width = 560 }      -- width: lebar isi, mengikuti jendelanya
+local keep = y.persist("settings", { open = false, tab = "Appearance", busy = false, width = 560 }, { disk = false })      -- width: lebar isi, mengikuti jendelanya
+local s = y.state { rev = 0, has = { m3wal = true } }
 local window
 
 local function read(key)
@@ -201,7 +201,7 @@ end
 
 function page.Bar()
   if not asked then asked = true; backdrop() end
-  WIDTH = s.width
+  WIDTH = keep.width
   COL = (WIDTH - 3 * GAP) / 4
   local top, dots = B.top(), B.spaces() == "dots"
   return y.column { gap = 12, preview(), styles(),
@@ -233,7 +233,7 @@ end
 page.Shortcuts = require "panel.pintasan"
 local update = require "panel.pembaruan"
 update.recolor = function() apply(T.engine) end
-page.Updates = function() return update.page(s.width) end
+page.Updates = function() return update.page(keep.width) end
 function page.About()
   local function row(a, b) return y.row { y.text { text = a, grow = 1, size = 12, fg = T.on_surface_variant }, y.text { text = b, size = 12 } } end
   return y.column { gap = 14, label("Openbox Dynamic", "Openbox with colors from your wallpaper"), U.line(),
@@ -242,7 +242,7 @@ function page.About()
 end
 
 window = y.window { title = "Settings", class = "yazna-settings", width = 780, height = 560, open = false,
-  on_close = function() keep.open = false end,
+  on_close = function() keep.open, keep.width = false, 560 end,
   on_key = function(e) if e.key == "Escape" then window:close(); return true end end,
   build = function()
     keep.open = true
@@ -259,14 +259,16 @@ window = y.window { title = "Settings", class = "yazna-settings", width = 780, h
         -- pengukur: isi dibuat ulang selebar jendelanya saat jendela dibesarkan atau dikecilkan
         y.canvas { height = 1, draw = function(_, w)
           w = math.floor(w)
-          if w > 0 and w ~= measured then measured = w; y.after(0.03, function() if measured == w then s.width = w end end) end
+          if w > 0 and w ~= measured then measured = w; y.after(0.03, function() if measured == w then keep.width = w end end) end
         end },
         y.row { height = 24, y.text { text = function() return keep.tab end, size = 17, weight = "bold", grow = 1 },
           y.text { text = "Applying…", size = 11, fg = T.on_surface_variant, visible = function() return keep.busy end } },
         y.scroll { grow = 1, children = function() local _ = s.rev; return { page[keep.tab]() } end } } } }
   end }
 y.spawn("command -v m3wal; command -v warnaza", function(out) s.has = { m3wal = (out or ""):find("m3wal") ~= nil, warnaza = (out or ""):find("warnaza") ~= nil } end)
--- ditunda sebentar: kalau dibuka selagi memuat ulang, jendela lama ikut mematikan keyboard jendela ini
-if keep.open then y.after(0.05, function() if not window.is_open then window:open() end end) end
+-- Yazna 0.4.9 memakai ulang jendela yang sedang terbuka, jadi ukuran dan maximize-nya tetap.
+-- Versi lama membuat jendela baru, dan itu harus ditunda sebentar supaya keyboard-nya tidak ikut mati.
+if keep.open and y.version then window:open()
+elseif keep.open then y.after(0.05, function() if not window.is_open then window:open() end end) end
 y.on("settings", function() if window.is_open then window:close() else window:open() end end)
 return window
