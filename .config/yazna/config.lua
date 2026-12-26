@@ -4,7 +4,8 @@
 --   tema.lua        warna dari m3wal                       jaringan.lua  WiFi & Bluetooth
 --   ui.lua          potongan tampilan bersama              bar.lua       bar
 --   taskbar.lua     daftar window                          tata.lua      gaya dan susunan bar
---   panel/*.lua     tiap popup                             lock.lua      layar kunci
+--   panel/*.lua     tiap popup                             pintasan.lua  pintasan keyboard di rc.xml
+--   lock.lua        layar kunci
 --
 -- Simpan file mana pun: Yazna memuat ulang sendiri.
 local y = yazna

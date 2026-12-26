@@ -1,5 +1,7 @@
 #!/bin/bash
 set -e
+trap 'echo; echo "Stopped at line $LINENO. Fix the error above, then run ./install.sh again."' ERR
+cd "$(dirname "$(readlink -f "$0")")"      # works from any folder
 
 echo "================================"
 echo "Installing Dotfiles (Openbox)"
@@ -22,9 +24,9 @@ sudo pacman -S --needed --noconfirm base-devel git
 # Check / install AUR helper
 if ! command -v yay &> /dev/null && ! command -v paru &> /dev/null; then
     echo "Installing yay (AUR helper)..."
+    rm -rf /tmp/yay
     git clone https://aur.archlinux.org/yay.git /tmp/yay
-    cd /tmp/yay && makepkg -si --noconfirm
-    cd -
+    (cd /tmp/yay && makepkg -si --noconfirm)
 fi
 AUR_HELPER=$(command -v yay || command -v paru)
 
@@ -32,41 +34,25 @@ AUR_HELPER=$(command -v yay || command -v paru)
 BACKUP_DIR=~/dotfiles_backup_$(date +%Y%m%d_%H%M%S)
 echo "Backing up existing configs to $BACKUP_DIR"
 mkdir -p "$BACKUP_DIR"
-[ -d ~/.config ]  && cp -r ~/.config  "$BACKUP_DIR/"
-[ -d ~/.themes ]  && cp -r ~/.themes  "$BACKUP_DIR/"
-[ -d ~/.local ]   && cp -r ~/.local   "$BACKUP_DIR/"
+# Only what this script replaces, so the backup stays small
+for f in .config/* .themes/* .local/share/themes/*; do
+    if [ -e "$HOME/$f" ]; then
+        mkdir -p "$BACKUP_DIR/$(dirname "$f")"
+        cp -a "$HOME/$f" "$BACKUP_DIR/$f"
+    fi
+done
 
-# Install system packages
-echo "Installing system packages..."
-sudo pacman -S --needed --noconfirm \
-    openbox alacritty feh scrot xclip xdotool dex \
-    brightnessctl playerctl lm_sensors xsettingsd libnotify gpick curl \
-    python python-pip python-pipx fish redshift inotify-tools \
-    jq bc rsync fastfetch pamixer \
-    librsvg libpulse dconf gsettings-desktop-schemas \
-    networkmanager blueman bluez bluez-utils \
-    pipewire pipewire-pulse xorg-xprop ffmpeg \
-    xcompmgr qt5ct pcmanfm imagemagick neovim
+# X server, only if there is none yet (keeps Xorg or XLibre as it is)
+if ! command -v Xorg &> /dev/null && ! command -v X &> /dev/null; then
+    sudo pacman -S --needed --noconfirm xorg-server xorg-xinit
+fi
 
-# Install fonts
-echo "Installing fonts..."
-sudo pacman -S --needed --noconfirm \
-    noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra \
-    ttf-jetbrains-mono ttf-fira-code ttf-dejavu \
-    ttf-liberation ttf-font-awesome
-
-# Install AUR packages
+# Install packages (the lists are in packages/)
+packages() { grep -v '^#' "packages/$1.txt" | sed 's/[<>=][^ ]*//g'; }
+echo "Installing system packages and fonts..."
+sudo pacman -S --needed --noconfirm $(packages arch)
 echo "Installing AUR packages..."
-$AUR_HELPER -S --needed --noconfirm \
-    yazna \
-    mpdris2 \
-    ttf-jetbrains-mono-nerd \
-    ttf-iosevka-nerd \
-    ttf-twemoji \
-    ueberzugpp \
-    m3wal \
-    warnaza \
-    fastcompmgr
+$AUR_HELPER -S --needed --noconfirm $(packages aur)
 
 # Install custom fonts
 if [ -d "fonts" ]; then
@@ -80,10 +66,12 @@ fi
 
 # Install Tela icon theme
 echo "Installing Tela icon theme..."
-git clone https://github.com/vinceliuice/Tela-icon-theme.git /tmp/Tela-icon-theme
-cd /tmp/Tela-icon-theme && ./install.sh
-cd -
-success "Tela icon theme installed"
+rm -rf /tmp/Tela-icon-theme
+if git clone --depth 1 https://github.com/vinceliuice/Tela-icon-theme.git /tmp/Tela-icon-theme && (cd /tmp/Tela-icon-theme && ./install.sh); then
+    success "Tela icon theme installed"
+else
+    warning "Tela icon theme failed, continuing without it"
+fi
 
 # Set fish as default shell
 echo "Setting fish as default shell..."
@@ -129,9 +117,12 @@ fi
 
 # Make scripts executable
 echo "Setting permissions..."
-find ~/.config -type f \( -name "*.sh" -o -name "*.py" \) -exec chmod +x {} \; 2>/dev/null
-find ~/.config/openbox -type f -exec chmod +x {} \; 2>/dev/null
+find ~/.config/{openbox,m3-colors,warnaza,yazna} -type f -name "*.sh" -exec chmod +x {} +
+chmod +x ~/.config/openbox/autostart
 success "Permissions set"
+
+# Remember this version, so Settings > Updates can tell your changes from ours
+~/.config/openbox/scripts/update.sh seed "$PWD" || warning "Could not record the version, updates will work it out later"
 
 # Initialize m3wal with default wallpaper
 echo ""
@@ -143,8 +134,11 @@ WALLPAPER=$(find ~/Pictures/Wallpapers ~/Pictures/wallpapers -type f \( -iname "
 
 if [ -n "$WALLPAPER" ]; then
     echo "Applying wallpaper: $WALLPAPER"
-    m3wal "$WALLPAPER" --full
-    success "Wallpaper and theme applied"
+    if m3wal "$WALLPAPER" --full; then
+        success "Wallpaper and theme applied"
+    else
+        warning "m3wal could not finish. After logging in to Openbox, run: m3wal \"$WALLPAPER\" --full"
+    fi
 else
     warning "No wallpaper found, skipping m3wal initialization"
     echo "Run 'm3wal /path/to/wallpaper.jpg --full' manually later"

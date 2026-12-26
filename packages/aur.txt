@@ -1,0 +1,10 @@
+# Packages from the AUR. A minimum version also works: yazna>=0.4.7
+yazna
+mpdris2
+ttf-jetbrains-mono-nerd
+ttf-iosevka-nerd
+ttf-twemoji
+ueberzugpp
+m3wal
+warnaza
+fastcompmgr

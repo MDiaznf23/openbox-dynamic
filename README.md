@@ -16,7 +16,7 @@
 
 > **Now powered by [Yazna](https://github.com/MDiaznf23/yazna).** Eww, Dunst and Rofi are gone. One small C + Lua process draws the bar, menus, notifications, launcher, wallpaper picker, OSD and lock screen.
 >
-> Coming from the Eww version? Pull and run `./install.sh` again. It backs up your current `~/.config` first, then replaces it.
+> Coming from the Eww version? Pull and run `./install.sh` again. It backs up the configs it replaces first.
 
 ---
 
@@ -90,7 +90,7 @@ chmod +x install.sh
 **Script will:**
 
 - Install all packages (repos + AUR)
-- Backup existing configs to `~/dotfiles_backup_YYYYMMDD_HHMMSS`
+- Backup every config it replaces to `~/dotfiles_backup_YYYYMMDD_HHMMSS`
 - Install yay if needed
 - Install Yazna, m3wal and warnaza via AUR
 - Install Tela Icon Themes as default 
@@ -141,6 +141,34 @@ Open the **Bar** tab in the settings window.
 - Put the bar at the bottom or the top, and show workspaces as dots or numbers.
 
 Hidden modules only leave the bar. Their shortcuts still work.
+
+### Shortcuts
+
+Open the **Shortcuts** tab in the settings window to add, change or remove keyboard shortcuts.
+
+1. Click a shortcut, or **Add shortcut** for a new one.
+2. Pick Super, Ctrl, Alt or Shift, click the key button, then press one key.
+3. Search for an app or a panel, or type any command, then save.
+
+Shortcuts are stored in `~/.config/openbox/rc.xml`, so you can still edit that file by hand. The version before your last change is kept in `rc.xml.bak`.
+
+### Updates
+
+Open the **Updates** tab in the settings window and click **Update**. There is no need to clone the repository again.
+
+- Files you never touched are replaced. Files you edited are merged, so your shortcuts, bar layout, city and color settings stay.
+- If the update needs new packages, a terminal opens first and asks for your password.
+- A backup is made before every update. **Undo last update** restores it.
+
+The same works from a terminal:
+
+```bash
+~/.config/openbox/scripts/update.sh check    # look for a newer version
+~/.config/openbox/scripts/update.sh apply    # install it
+~/.config/openbox/scripts/update.sh undo     # go back
+```
+
+Installed before this feature existed? Pull and run `./install.sh` once more, later updates come from the settings window.
 
 ---
 

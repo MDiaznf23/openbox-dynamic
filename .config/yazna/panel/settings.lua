@@ -1,4 +1,4 @@
--- settings.lua — jendela pengaturan: warna (mesin, varian, mode) dan bar (gaya, susunan, letak).   yazna msg settings
+-- settings.lua — jendela pengaturan: warna (mesin, varian, mode) bar (gaya, susunan, letak), pintasan keyboard, dan pembaruan.   yazna msg settings
 -- Pilihan warna disimpan di config mesinnya sendiri (m3-colors.conf / warnaza.conf), lalu langsung diterapkan.
 local y = yazna
 local T, U, B = require "tema", require "ui", require "tata"
@@ -6,7 +6,7 @@ local HOME = os.getenv("HOME")
 local CONF = { m3wal = HOME .. "/.config/m3-colors/m3-colors.conf", warnaza = HOME .. "/.config/warnaza/warnaza.conf" }
 local ENGINES = { { "m3wal", "Material You palette, calculated from the image" }, { "warnaza", "Only colors that really exist in the image" } }
 local VARIANTS = { "auto", "content", "vibrant", "expressive", "neutral", "tonalspot", "fidelity", "monochrome" }
-local TABS = { { "Appearance", "cat-graphics" }, { "Bar", "cat-all" }, { "Behavior", "cat-settings" }, { "About", "computer" } }
+local TABS = { { "Appearance", "cat-graphics" }, { "Bar", "cat-all" }, { "Shortcuts", "keyboard" }, { "Behavior", "cat-settings" }, { "Updates", "refresh" }, { "About", "computer" } }
 
 -- tetap diingat saat Yazna memuat ulang, supaya jendela terbuka lagi dengan warna baru
 local keep = y.persist("settings", { open = false, tab = "Appearance", busy = false }, { disk = false })
@@ -211,6 +211,10 @@ function page.Behavior()
   end
   return y.column(r)
 end
+page.Shortcuts = require "panel.pintasan"
+local update = require "panel.pembaruan"
+update.recolor = function() apply(T.engine) end
+page.Updates = update.page
 function page.About()
   local function row(a, b) return y.row { y.text { text = a, grow = 1, size = 12, fg = T.on_surface_variant }, y.text { text = b, size = 12 } } end
   return y.column { gap = 14, label("Openbox Dynamic", "Openbox with colors from your wallpaper"), U.line(),

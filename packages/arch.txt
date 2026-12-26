@@ -1,0 +1,14 @@
+# Packages from the official repositories, installed by install.sh.
+# Added one here? Settings > Updates offers to install it on existing setups too.
+openbox alacritty feh scrot xclip xdotool dex
+brightnessctl playerctl lm_sensors xsettingsd libnotify gpick curl
+python python-pip python-pipx fish redshift inotify-tools
+jq bc rsync fastfetch pamixer
+librsvg libpulse dconf gsettings-desktop-schemas
+networkmanager blueman bluez bluez-utils
+pipewire pipewire-pulse xorg-xprop ffmpeg
+xcompmgr qt5ct pcmanfm imagemagick neovim
+# Fonts
+noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
+ttf-jetbrains-mono ttf-fira-code ttf-dejavu
+ttf-liberation ttf-font-awesome

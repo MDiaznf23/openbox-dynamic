@@ -107,7 +107,8 @@ function mod.clock()
       y.text { text = y.clock("%a, %d %b"), size = 12, weight = "bold" } }
   end
   return flat(function() P.kalender:toggle() end, y.text { text = y.clock("%a %d %b"), size = 12, fg = T.on_surface_variant },
-    y.text { text = y.clock("%H:%M"), size = 13, weight = "bold" })
+    y.box { width = 1, height = 14, bg = y.alpha(T.on_surface, 0.25) },
+    y.text { text = y.clock("%H:%M"), size = 12, weight = "bold" })
 end
 
 ---------------------------------------------------------------- wadah
