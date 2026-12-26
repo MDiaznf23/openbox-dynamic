@@ -44,28 +44,32 @@ put() {                                              # put <from> <to> <mode>
 prepare() {
     mkdir -p "$STATE"
     [ -d "$REPO" ] || command git init -q --bare "$REPO"
+    # file contents (wallpapers!) are only downloaded when an update needs them
+    git config remote.origin.url "$URL"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
 }
 fetch() {
-    timeout 300 git --git-dir="$REPO" fetch -q --no-tags "$URL" +HEAD:refs/upstream 2>"$STATE/log" || fail "Could not reach GitHub. Check your connection."
+    timeout 120 git --git-dir="$REPO" fetch -q --no-tags --filter=blob:none origin +HEAD:refs/upstream 2>"$STATE/log" || fail "Could not reach GitHub. Check your connection."
     git rev-parse -q --verify refs/installed >/dev/null && return
     # the commit install.sh was run from; not on GitHub or no clone at all? then look at the files
     [ -s "$STATE/seed" ] && git update-ref refs/installed "$(cat "$STATE/seed")" 2>/dev/null || guess
 }
 # installed before this script existed: take the version that matches the files here best
 guess() {
-    local c best=0 n p t
-    declare -A here
-    for c in $(git rev-list -n 60 refs/upstream); do
-        n=0
-        while IFS=$'\t' read -r meta p; do
-            t=$(target "$p"); [ -n "$t" ] || continue
-            [ -f "$t" ] || { [ -L "$t" ] || n=$((n - 1)); continue; }
-            [ -n "${here[$p]}" ] || here[$p]=$(git hash-object --no-filters "$t")
-            [ "${here[$p]}" = "${meta##* }" ] && n=$((n + 1))
-        done < <(git ls-tree -r "$c")
-        [ "$n" -gt "$best" ] && { best=$n; git update-ref refs/installed "$c"; }
-    done
-    [ "$best" -gt 0 ] || fail "Openbox Dynamic is not installed here. Run install.sh first."
+    local c list=$STATE/files here=$STATE/here
+    git rev-list -n 60 refs/upstream | while read -r c; do git ls-tree -r --name-only "$c"; done | sort -u |
+        while IFS= read -r p; do case $p in
+            .config/*|.themes/*|.local/share/*) t=$HOME/$p ;; Wallpapers/*) t=$HOME/Pictures/$p ;; fonts/*) t=$HOME/.local/share/$p ;; *) continue ;;
+        esac; [ -f "$t" ] && printf '%s\t%s\n' "$p" "$t"; done > "$list"
+    paste <(cut -f2 "$list" | git hash-object --no-filters --stdin-paths) <(cut -f1 "$list") > "$here"
+    # one point for every identical file, minus one for every missing file; the newest wins a tie
+    c=$(git rev-list -n 60 refs/upstream | while read -r c; do
+        git ls-tree -r "$c" | awk -F'\t' -v c="$c" 'NR == FNR { h[$2] = $1; next }
+            $2 ~ /^(\.config|\.themes|\.local\/share|Wallpapers|fonts)\// { split($1, m, " "); if (m[1] != "120000") { if (!($2 in h)) n--; else if (h[$2] == m[3]) { n++; same++ } } }
+            END { if (same) print n + 0, c }' "$here" -
+    done | sort -s -k1,1nr | head -n 1 | cut -d' ' -f2)
+    rm -f "$list" "$here"
+    [ -n "$c" ] || fail "Openbox Dynamic is not installed here. Run install.sh first."
+    git update-ref refs/installed "$c"
 }
 # packages the new version added and that are missing here
 packages() { git show "$1:packages/arch.txt" "$1:packages/aur.txt" 2>/dev/null | grep -v '^#' | tr ' ' '\n' | grep . | sort -u; }
@@ -97,6 +101,16 @@ apply() {
     stage=$(mktemp -d); trap 'rm -rf "$stage"' EXIT
     rm -rf "$last"; mkdir -p "$last/files"; : > "$last/added"; : > "$stage/list"
     git rev-parse refs/installed > "$last/version"
+
+    # download the contents of the changed files in one go
+    git diff --raw --no-renames --no-abbrev refs/installed refs/upstream -- .config .themes .local Wallpapers fonts | awk '{ print $3; print $4 }' | grep -v '^0*$' | sort -u > "$stage/want"
+    if [ -s "$stage/want" ]; then
+        GIT_NO_LAZY_FETCH=1 git cat-file --batch-check < "$stage/want" 2>/dev/null | awk '$2 == "missing" { print $1 }' > "$stage/get"
+        if [ -s "$stage/get" ]; then
+            timeout 600 git --git-dir="$REPO" -c fetch.negotiationAlgorithm=noop fetch -q --no-tags --no-write-fetch-head --filter=blob:none --stdin origin < "$stage/get" 2>"$STATE/log" ||
+                fail "The download stopped. Nothing was changed, try again."
+        fi
+    fi
 
     # 1. work out every change first, nothing is written yet
     local omode nmode old new st p t mine side n=0

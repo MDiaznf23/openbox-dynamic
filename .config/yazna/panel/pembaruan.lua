@@ -44,7 +44,7 @@ function M.page()
   local n = tonumber(now.count) or #now.change
   local title = st == "available" and (n == 1 and "1 update available" or n > 1 and n .. " updates available" or "Update available")
     or st == "done" and (now.undone and "Went back to the previous version" or "Updated") or TITLE[st] or "Updates"
-  local note = st == "error" and now.message or now.version and "Version " .. now.version or "Openbox Dynamic"
+  local note = st == "error" and now.message or now.version and "Version " .. now.version or st == "checking" and "The first check can take a little longer" or "Openbox Dynamic"
   local act
   if st == "available" then
     act = button("Update", true, function()
