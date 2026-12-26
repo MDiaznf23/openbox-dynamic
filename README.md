@@ -59,6 +59,8 @@ The same wallpaper with [m3wal](https://github.com/MDiaznf23/m3wal) on the left 
 - **Auto Material 3 Theming** - Colors extracted from wallpapers via m3wal
 - **Pixel Colors** - Or use only colors that really exist in the image, via warnaza
 - **Your Bar** - Four styles, movable modules, bottom or top, with a live preview
+- **Your Shortcuts** - Change keys and apps in Settings, no file editing
+- **Updates in Settings** - One click, your own changes are kept
 - **Lightweight** - Minimal resources, fast performance
 - **Complete Setup** - Openbox, Yazna, Alacritty, Fish
 - **One-Click Install** - Automated with backup
